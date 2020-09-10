@@ -7,8 +7,8 @@ Innomato helpdesk is a helpdesk solution for companies to provide support to the
 Project uses nodejs environment with ExpressJS. SequlizeJS is ORM used to interface with mysql.
 
 1. NodeJS
-2. ExpressJS
-3. SequelizeJS
+2. [ExpressJS](https://expressjs.com)
+3. [SequelizeJS](https://sequelize.org/) & [Sequelize Cli](https://github.com/sequelize/cli#documentation)
 4. Docker & Docker compose
 
 ## How to Get up & Running?
@@ -19,7 +19,7 @@ Project uses nodejs environment with ExpressJS. SequlizeJS is ORM used to interf
 
 3. Then run `docker-compose up -d`. This will run containers in detached mode.
 
-4. Now you can visit `http://localhost:7000` for app & `http://localhost:7001` for phpmyadmin.
+4. Now you can visit `http://localhost:7000` for app & `http://localhost:7001` for phpmyadmin. Database login information can be found inside `.env` file.
 
 ## Running Commands Into Containers
 
