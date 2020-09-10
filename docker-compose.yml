@@ -12,13 +12,18 @@ services:
       args:
         RUNCOMMAND: ${RUNCOMMAND}
     ports:
-        - '${PORT}:3000'
+      - '${PORT}:3000'
     depends_on:
-        - helpdesk-mysql
+      - helpdesk-mysql
     volumes:
-        - .:/srv
+      - .:/srv
+    environment: 
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_HOST: ${MYSQL_HOST}
     networks: 
-        - innomato
+      - innomato
   
   helpdesk-mysql:
     image: mysql:8.0
