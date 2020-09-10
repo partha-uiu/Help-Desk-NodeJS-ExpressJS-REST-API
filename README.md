@@ -17,9 +17,11 @@ Project uses nodejs environment with ExpressJS. SequlizeJS is ORM used to interf
 
 2. Create a `.env` file and copy paste its content.
 
-3. Then run `docker-compose up -d`. This will run containers in detached mode.
+3. Run `npm install`
 
-4. Now you can visit `http://localhost:7000` for app & `http://localhost:7001` for phpmyadmin. Database login information can be found inside `.env` file.
+4. Then run `docker-compose up -d`. This will run containers in detached mode.
+
+5. Now you can visit `http://localhost:7000` for app & `http://localhost:7001` for phpmyadmin. Database login information can be found inside `.env` file.
 
 ## Running Commands Into Containers
 
