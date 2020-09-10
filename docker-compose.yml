@@ -1,0 +1,52 @@
+version: '3'
+
+networks:
+  innomato:
+
+services:
+  helpdesk:
+    container_name: helpdesk
+    restart: unless-stopped
+    build: 
+      context: .
+      args:
+        RUNCOMMAND: ${RUNCOMMAND}
+    ports:
+        - '${PORT}:3000'
+    depends_on:
+        - helpdesk-mysql
+    volumes:
+        - .:/srv
+    networks: 
+        - innomato
+  
+  helpdesk-mysql:
+    image: mysql:8.0
+    container_name: helpdesk-mysql
+    restart: unless-stopped
+    #tty: true
+    #ports:
+    #  - "3306:3306"
+    volumes:
+      - ./mysql:/var/lib/mysql
+    environment:
+      MYSQL_DATABASE: "${MYSQL_DATABASE}"
+      MYSQL_USER: "${MYSQL_USER}"
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD}"
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD}"
+    networks:
+      - innomato
+
+  helpdesk-phpmyadmin:
+    depends_on:
+      - helpdesk-mysql
+    image: phpmyadmin/phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "${PMA_PORT}:80"
+    environment:
+      PMA_HOST: helpdesk-mysql
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD}"
+    networks:
+      - innomato
+
