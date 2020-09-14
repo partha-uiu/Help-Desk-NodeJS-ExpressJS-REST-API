@@ -65,5 +65,3 @@ typings/
 
 mysql/*
 !mysql/.gitkeep
-docker-compose.yml
-Dockerfile
