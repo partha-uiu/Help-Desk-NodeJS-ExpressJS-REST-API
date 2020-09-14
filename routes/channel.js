@@ -16,11 +16,15 @@ router.get('/', async function(req, res, next) {
 //get a single channel by id
 router.get('/:id', async function(req, res, next) {
     try {
+        const id = req.params.id;
         const getChannel = await Channel.findByPk(id)
+        if(!getChannel){
+            res.status(404).send({message:"Channel Not Found"});
+        }
         res.json(getChannel);
     }
     catch(err){
-       res.json({message:err});
+       res.json(err);
     }
 });
 
@@ -40,7 +44,8 @@ router.post('/', async function(req, res, next) {
 //update a channel
 router.put('/:id', async function(req, res, next) {
     try{
-        const channel = await Channel.findByPk({ where: { id: req.params.id } });
+        const id = req.params.id;
+        const channel = await Channel.findByPk(id);
 
         if(channel){
             const updatedChannel = await channel.update({
@@ -50,7 +55,7 @@ router.put('/:id', async function(req, res, next) {
             res.json(updatedChannel);
         }
         else{
-            res.status(404).send("Channel Not Found");
+            res.status(404).send({message:"Channel Not Found"});
         }
     }
     catch(err){

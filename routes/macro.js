@@ -16,7 +16,11 @@ router.get('/', async function(req, res, next) {
 //get a single macro by id
 router.get('/:id', async function(req, res, next) {
     try {
-        const getMacro = await Macro.findByPk(id)
+        const id = req.params.id;
+        const getMacro = await Macro.findByPk(id);
+        if(!getMacro){
+            res.status(404).send({message:"Macro Not Found"});
+        }
         res.json(getMacro);
     }
     catch(err){
@@ -41,10 +45,11 @@ router.post('/', async function(req, res, next) {
 //update a macro
 router.put('/:id', async function(req, res, next) {
     try{
-        const macro = await Macro.findByPk({ where: { id: req.params.id } });
+        const id = req.params.id;
+        const macroData = await Macro.findByPk(id);
 
-        if(macro){
-            const updatedMacro = await macro.update({
+        if(macroData){
+            const updatedMacro = await macroData.update({
                 title : req.body.title,
                 body :  req.body.body,
             })
@@ -52,7 +57,7 @@ router.put('/:id', async function(req, res, next) {
             res.json(updatedMacro);
         }
         else{
-            res.status(404).send("Macro Not Found");
+            res.status(404).send({message:"Macro Not Found"});
         }
     }
     catch(err){
