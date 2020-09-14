@@ -9,8 +9,6 @@ services:
     restart: unless-stopped
     build: 
       context: .
-      args:
-        RUNCOMMAND: ${RUNCOMMAND}
     ports:
       - '${PORT}:3000'
     depends_on:
