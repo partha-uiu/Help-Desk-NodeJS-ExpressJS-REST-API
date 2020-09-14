@@ -1,6 +1,7 @@
 var express = require('express');
 var router = express.Router();
 const Macro  = require('../models').Macro;
+const { check, validationResult } = require('express-validator');
 
 //get all the macros
 router.get('/', async function(req, res, next) {
@@ -28,8 +29,24 @@ router.get('/:id', async function(req, res, next) {
     }
 });
 
+//validation
+const reqValidators = [
+    
+    check('title')
+        .trim().not().isEmpty().withMessage('Title is required.'),
+    
+    check('body')
+        .trim().not().isEmpty().withMessage('Body is required.')
+];
+
 //create a macro
-router.post('/', async function(req, res, next) {
+router.post('/', reqValidators , async function(req, res, next) {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+        return res.status(422).json({status: 422, message: errors.array()});
+    }
+
     try {
         const createMacro = await Macro.create({
             title: req.body.title,
@@ -43,7 +60,13 @@ router.post('/', async function(req, res, next) {
 });
 
 //update a macro
-router.put('/:id', async function(req, res, next) {
+router.put('/:id', reqValidators, async function(req, res, next) {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+        return res.status(422).json({status: 422, message: errors.array()});
+    }
+
     try{
         const id = req.params.id;
         const macroData = await Macro.findByPk(id);

@@ -1,6 +1,7 @@
 var express = require('express');
 var router = express.Router();
 const Channel  = require('../models').Channel;
+const { check, validationResult } = require('express-validator');
 
 //get all the channel
 router.get('/', async function(req, res, next) {
@@ -28,8 +29,22 @@ router.get('/:id', async function(req, res, next) {
     }
 });
 
+// validation 
+const reqValidators = [
+    
+    check('name')
+        .trim().not().isEmpty().withMessage('Name is required.')
+        .isLength({max:100}).withMessage('Name length should be maximum 100 characters long.'),
+];
+
 //create a channel
-router.post('/', async function(req, res, next) {
+router.post('/', reqValidators, async function(req, res, next) {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+        return res.status(422).json({status: 422, message: errors.array()});
+    }
+
     try {
         const createChannel = await Channel.create({
             name: req.body.name,
@@ -42,7 +57,13 @@ router.post('/', async function(req, res, next) {
 });
 
 //update a channel
-router.put('/:id', async function(req, res, next) {
+router.put('/:id', reqValidators, async function(req, res, next) {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+        return res.status(422).json({status: 422, message: errors.array()});
+    }
+
     try{
         const id = req.params.id;
         const channel = await Channel.findByPk(id);
