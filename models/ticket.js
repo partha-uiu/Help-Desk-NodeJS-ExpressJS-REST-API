@@ -1,7 +1,7 @@
 'use strict';
 
 module.exports = (sequelize, DataTypes) => {
-  const Macro = sequelize.define(
+  const Ticket = sequelize.define(
     'Ticket', 
       {
         title: {
