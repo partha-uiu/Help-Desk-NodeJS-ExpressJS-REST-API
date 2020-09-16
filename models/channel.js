@@ -21,7 +21,14 @@ module.exports = (sequelize, DataTypes) => {
       }, {
         
       });
-      
+    
+      Channel.associate = function(models) {
+        // associations can be defined here
+        Channel.hasMany(models.Ticket, {
+          foreignKey: 'channelId'
+        });
+      };  
+
     return Channel;
 };
   
