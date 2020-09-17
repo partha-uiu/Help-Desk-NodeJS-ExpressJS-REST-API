@@ -43,7 +43,7 @@ module.exports = (sequelize, DataTypes) => {
           foreignKey: 'userId'
         });
         Message.belongsTo(models.Ticket, {
-          foreignKey: 'tickedId'
+          foreignKey: 'ticketId'
         });
       };  
 
