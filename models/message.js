@@ -14,9 +14,14 @@ module.exports = (sequelize, DataTypes) => {
           type:DataTypes.BOOLEAN,
           defaultValue: 0,
         },
-        createdAt: {
-          type: DataTypes.DATE,
+        internal: {
+          type: DataTypes.BOOLEAN,
+          defaultValue: 0, 
           allowNull: false,
+        },
+        createdAt: {
+          allowNull: false,
+          type: DataTypes.DATE,
           defaultValue: sequelize.NOW
         },
         updatedAt: {
@@ -24,6 +29,9 @@ module.exports = (sequelize, DataTypes) => {
           allowNull: false,
           defaultValue: sequelize.NOW
         },
+        deletedAt: {
+          type: DataTypes.DATE
+        }
       }, {
         paranoid: true,
         timestamps: true,

@@ -32,18 +32,22 @@ module.exports = {
       },
       internal: {
         type: Sequelize.BOOLEAN,
-        defaultValue: 0 
+        defaultValue: 0, 
+        allowNull: false,
+
       },
       createdAt: {
         allowNull: false,
-        type: Sequelize.literal('CURRENT_TIMESTAMP')
+        type: Sequelize.DATE,
+        defaultValue: Sequelize.literal('CURRENT_TIMESTAMP')
       },
       updatedAt: {
         allowNull: false,
-        type:Sequelize.literal('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP')
+        type: Sequelize.DATE,
+        defaultValue: Sequelize.literal('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP')
       },
       deletedAt: {
-        type: DataTypes.DATE,
+        type: Sequelize.DATE,
       },
     });
   },
