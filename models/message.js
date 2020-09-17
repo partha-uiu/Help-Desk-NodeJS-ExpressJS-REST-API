@@ -10,10 +10,6 @@ module.exports = (sequelize, DataTypes) => {
         },
         userId: DataTypes.INTEGER(9).UNSIGNED,
         ticketId:DataTypes.INTEGER(9).UNSIGNED,
-        body: {
-          type:DataTypes.BOOLEAN,
-          defaultValue: 0,
-        },
         internal: {
           type: DataTypes.BOOLEAN,
           defaultValue: 0, 

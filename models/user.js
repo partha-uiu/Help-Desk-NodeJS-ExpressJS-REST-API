@@ -81,6 +81,9 @@ module.exports = (sequelize, DataTypes) => {
     User.hasMany(models.Ticket, {
       foreignKey: 'userId'
     });
+    User.hasMany(models.Message, {
+      foreignKey: 'userId'
+    });
   };
 
   User.prototype.validPassword = function(password) {

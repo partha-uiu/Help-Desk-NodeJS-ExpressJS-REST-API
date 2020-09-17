@@ -37,7 +37,6 @@ module.exports = {
           model: 'channels',
           key: 'id'
         },
-        onDelete: 'CASCADE'
       },
       createdAt: {
         allowNull: false,

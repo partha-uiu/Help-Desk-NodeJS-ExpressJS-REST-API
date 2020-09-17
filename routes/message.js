@@ -63,7 +63,9 @@ router.post('/', reqValidators, async function(req, res, next) {
 });
 
 //update a message
-router.put('/:id', reqValidators, async function(req, res, next) {
+router.put('/:id', [
+    check('body').trim().not().isEmpty().withMessage('Message body is required.')
+    ], async function(req, res, next) {
     const errors = validationResult(req);
 
     if (!errors.isEmpty()) {
@@ -77,8 +79,6 @@ router.put('/:id', reqValidators, async function(req, res, next) {
         if(message){
             const updatedMessage = await message.update({
                 body: req.body.body,
-                userId: req.body.userId,
-                ticketId: req.body.ticketId,
                 internal: req.body.internal
             })
 

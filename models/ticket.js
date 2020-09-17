@@ -41,6 +41,10 @@ module.exports = (sequelize, DataTypes) => {
         Ticket.belongsTo(models.Channel, {
           foreignKey: 'channelId'
         });
+
+        Ticket.hasMany(models.Message, {
+          foreignKey: 'ticketId'
+        });
       };  
 
 

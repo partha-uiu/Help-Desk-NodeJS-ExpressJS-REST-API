@@ -1,12 +1,13 @@
 var express = require('express');
 var router = express.Router();
 const Channel  = require('../models').Channel;
+const Ticket  = require('../models').Ticket;
 const { check, validationResult } = require('express-validator');
 
 //get all the channel
 router.get('/', async function(req, res, next) {
     try {
-        const allChannel = await Channel.findAll();        
+        const allChannel = await Channel.findAll({ include: Ticket});        
         res.json(allChannel);
     }
     catch(err){
@@ -18,7 +19,7 @@ router.get('/', async function(req, res, next) {
 router.get('/:id', async function(req, res, next) {
     try {
         const id = req.params.id;
-        const getChannel = await Channel.findByPk(id)
+        const getChannel = await Channel.findByPk(id, { include: Ticket})
         if(!getChannel){
             res.status(404).send({message:"Channel Not Found"});
         }
