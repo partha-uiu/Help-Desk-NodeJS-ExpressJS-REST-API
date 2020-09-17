@@ -55,7 +55,7 @@ router.post('/', reqValidators, async function(req, res, next) {
 
     try {
         const createTicket = await Ticket.create({
-            title: req.body.name,
+            title: req.body.title,
             status: req.body.status,
             priority: req.body.priority,
             userId: req.body.userId,
@@ -82,7 +82,7 @@ router.put('/:id', reqValidators, async function(req, res, next) {
 
         if(ticket){
             const updatedTicket = await ticket.update({
-                title: req.body.name,
+                title: req.body.title,
                 status: req.body.status,
                 priority: req.body.priority,
                 userId: req.body.userId,
